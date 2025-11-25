@@ -123,7 +123,7 @@ class DatabaseHelper {
       'sound_class': soundClass,
       'confidence': confidence,
       'timestamp': DateTime.now().toIso8601String(),
-      'latitude': null, // You can add GPS later
+      'latitude': null, 
       'longitude': null,
     });
   }

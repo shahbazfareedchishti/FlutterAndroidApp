@@ -1,16 +1,14 @@
-# sound
+# Maritime Sound Detector
 
-A new Flutter project.
+The project focuses on detecting different sounds on onboard ships. It also generates snr of the audio that is recorded and sent to API. This app works like Shazam but instead of detcting songs, it detects unusual sounds on ships.
+## Methodology
 
-## Getting Started
+    Audio is recorded in real-time and it is sent to API and each chunk is of 3 seconds.
+    API sends JSON response back to flutter app.
+    Flutter displays type of ship and plots SNR against time to show noise.
 
-This project is a starting point for a Flutter application.
+## Tools and Technologies
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+    For backend, FlaskAPI is used which is hosted on HuggingFace.
+    For frontend, Flutter is used.
+    For database, SQLite is used to keep user data safe in mobile.

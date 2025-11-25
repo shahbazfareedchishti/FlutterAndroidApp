@@ -88,9 +88,6 @@ class FFTAnalysis {
           combinedSpectrum, freqResolution, spectralCentroid);
       double noiseFloor = _estimateNoiseFloor(combinedSpectrum);
 
-      // ✅ FIXED: Proper SNR calculation - separate signal from noise
-      // Signal power = power above noise floor
-      // Noise power = power at or below noise floor
       double signalPower = 0.0;
       double noisePower = 0.0;
 
@@ -119,7 +116,7 @@ class FFTAnalysis {
       // Clamp to reasonable range
       snrDb = snrDb.clamp(0.0, 60.0);
 
-      print("📊 SNR Calculation:");
+      print("SNR Calculation:");
       print("   Signal Power: ${signalPower.toStringAsFixed(6)}");
       print("   Noise Power: ${noisePower.toStringAsFixed(6)}");
       print("   Noise Floor: ${noiseFloor.toStringAsFixed(6)}");
@@ -128,8 +125,8 @@ class FFTAnalysis {
       // Generate display spectrum
       List<double> displaySpectrum = _generateDisplaySpectrum(combinedSpectrum);
 
-      print("✅ FFT Analysis Complete: ${finalPeaks.length} peaks found");
-      print("📊 Total segments analyzed: $segmentCount");
+      print("FFT Analysis Complete: ${finalPeaks.length} peaks found");
+      print("Total segments analyzed: $segmentCount");
 
       return {
         'power_spectrum': displaySpectrum,
@@ -165,7 +162,7 @@ class FFTAnalysis {
     // VERY LOW threshold - 1% of max or 1.5x mean
     double threshold = math.max(maxVal * 0.01, mean * 1.5);
 
-    print("🎯 ULTRA SENSITIVE Peak Detection:");
+    print("ULTRA SENSITIVE Peak Detection:");
     print("   Max: ${maxVal.toStringAsFixed(6)}");
     print("   Min: ${minVal.toStringAsFixed(6)}");
     print("   Mean: ${mean.toStringAsFixed(6)}");
@@ -272,7 +269,6 @@ class FFTAnalysis {
     };
   }
 
-  // ... keep all your existing helper methods
   static double _calculateMeanFrequency(
       List<double> powerSpectrum, double freqResolution) {
     if (powerSpectrum.isEmpty) return 0.0;

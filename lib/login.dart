@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
-import 'main.dart'; // This imports your MainScreen
+import 'main.dart'; 
 import 'register.dart';
 import 'forgot.dart';
-import 'authentication.dart'; // Fixed import path
-
+import 'authentication.dart';
 class Validators {
   static String? validateEmail(String? value) {
     if (value == null || value.isEmpty) return "Email is required";
@@ -82,7 +81,7 @@ class _LoginScreenState extends State<LoginScreen> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 const Text(
-                  'Welcome Back',
+                  'Maritime Sound Detector',
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 32,
@@ -217,7 +216,6 @@ class _LoginScreenState extends State<LoginScreen> {
         setState(() => _isLoading = false);
 
         if (success) {
-          // FIXED: Navigate to MainScreen (not SoundDetectorPage)
           Navigator.pushReplacement(
             context,
             MaterialPageRoute(builder: (_) => const MainScreen()),
@@ -251,14 +249,17 @@ class _LoginScreenState extends State<LoginScreen> {
 
   Widget _buildForgotPasswordButton(BuildContext context) {
     return TextButton(
-      onPressed: _isLoading ? null : () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (_) => const SplashScreen(nextScreen: ForgotPasswordScreen()),
-          ),
-        );
-      },
+      onPressed: _isLoading
+          ? null
+          : () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) =>
+                      const SplashScreen(nextScreen: ForgotPasswordScreen()),
+                ),
+              );
+            },
       child: const Text(
         'Forgot Password?',
         style: TextStyle(color: Colors.white70),
@@ -268,14 +269,17 @@ class _LoginScreenState extends State<LoginScreen> {
 
   Widget _buildRegisterButton(BuildContext context) {
     return TextButton(
-      onPressed: _isLoading ? null : () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (_) => const SplashScreen(nextScreen: RegisterScreen()),
-          ),
-        );
-      },
+      onPressed: _isLoading
+          ? null
+          : () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) =>
+                      const SplashScreen(nextScreen: RegisterScreen()),
+                ),
+              );
+            },
       child: const Text(
         'Don\'t have an account? Register',
         style: TextStyle(color: Colors.white),
@@ -284,7 +288,6 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 }
 
-// Keep your optimized SplashScreen
 class SplashScreen extends StatefulWidget {
   final Widget nextScreen;
   const SplashScreen({super.key, required this.nextScreen});
@@ -306,8 +309,10 @@ class _SplashScreenState extends State<SplashScreen> {
         Navigator.pushReplacement(
           context,
           PageRouteBuilder(
-            pageBuilder: (context, animation, secondaryAnimation) => widget.nextScreen,
-            transitionsBuilder: (context, animation, secondaryAnimation, child) {
+            pageBuilder: (context, animation, secondaryAnimation) =>
+                widget.nextScreen,
+            transitionsBuilder:
+                (context, animation, secondaryAnimation, child) {
               return FadeTransition(
                 opacity: animation,
                 child: child,

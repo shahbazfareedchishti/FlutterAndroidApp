@@ -81,7 +81,7 @@ class _SNRFrequencyPlotPainter extends CustomPainter {
       }
     }
     
-    print("✅ Calculated ${snrValues.length} real SNR values from spectrum data");
+    print("Calculated ${snrValues.length} real SNR values from spectrum data");
     if (snrValues.isNotEmpty) {
       double minSNR = snrValues.reduce((a, b) => a < b ? a : b);
       double maxSNR = snrValues.reduce((a, b) => a > b ? a : b);
@@ -124,8 +124,7 @@ class _SNRFrequencyPlotPainter extends CustomPainter {
     double minSNR = snrValues.reduce((a, b) => a < b ? a : b);
     double maxSNR = snrValues.reduce((a, b) => a > b ? a : b);
     double snrRange = maxSNR - minSNR;
-    
-    // ✅ FIXED: Don't force range to 60, use actual data range
+
     double snrMin, snrMax;
     
     // If range is too small, add reasonable padding
